@@ -28,11 +28,10 @@ const PROJETO = {
     { nome: 'Lays Karolline da Silva Soares', curto: 'Lays Soares', curso: 'Jornalismo', rep: 'r5' },
     { nome: 'Isaura Maria Santos Barbosa de Brito', curto: 'Isaura Maria', curso: 'Jornalismo', rep: 'r6' },
     { nome: 'Luana Vitória Santos de Araújo', curto: 'Luana Araújo', curso: 'Jornalismo', rep: 'r6' },
-    { nome: 'Maria Rita Cavalcante de Oliveira Trajano', curso: 'Jornalismo', funcao: '[A CONFIRMAR: função]' },
     { nome: 'Alexandre Candido Souza', curso: 'Computação', funcao: 'Desenvolvimento e Revisão' },
     { nome: 'Cleber Victor da Silva Júnior', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Gabriel Vinicius Ayres Barbosa', curso: 'Computação', funcao: 'Desenvolvimento' },
-    { nome: 'Guilherme Montenegro de Albuquerque', curso: 'Computação', funcao: '[A PREENCHER: função]' },
+    { nome: 'Guilherme Montenegro de Albuquerque', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Juliana Serafim da Silva', curso: 'Computação', funcao: 'Design e Desenvolvimento' },
     { nome: 'Luan de Oliveira Romancini Leite', curso: 'Computação', funcao: '[A PREENCHER: função]' },
     { nome: 'Marcos Christopher de Sousa Martins', curso: 'Computação', funcao: 'Design e Desenvolvimento' },
@@ -40,7 +39,7 @@ const PROJETO = {
     { nome: 'Mariana Beatriz Campêlo Ferreira', curso: 'Computação', funcao: '[A PREENCHER: função]' },
     { nome: 'Mariana Melo dos Santos', curso: 'Computação', funcao: '[A PREENCHER: função]' },
     { nome: 'Pericles Ferreira Sardinha', curso: 'Computação', funcao: 'Desenvolvimento' },
-    { nome: 'Vinicius Alves Fialho', curso: 'Computação', funcao: '[A PREENCHER: função]' }
+    { nome: 'Vinicius Alves Fialho', curso: 'Computação', funcao: 'Desenvolvimento' }
   ],
   /* Demais créditos do rodapé. "Reportagem e texto", "Dados" e "Design e desenvolvimento" saem
      sozinhos da equipe acima (campos rep e funcao); aqui fica só o que não é da equipe. */
@@ -79,7 +78,7 @@ const MAPA = {
   reportagens: [
     {
       id: "r1", numero: 1,
-      titulo_provisorio: "A CIVILIZAÇÃO DAS APOSTAS",
+      titulo_provisorio: "A civilização das apostas",
       linha_fina: "O que são as apostas esportivas e como elas surgiram",
       tema: "Introdução: o que são as bets e como funcionam",
       hotspot_estadio: "hs_r1", posicao_na_linha_declinio: 1,
