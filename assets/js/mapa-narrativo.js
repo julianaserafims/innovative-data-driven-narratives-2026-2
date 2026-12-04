@@ -33,7 +33,7 @@ const PROJETO = {
     { nome: 'Gabriel Vinicius Ayres Barbosa', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Guilherme Montenegro de Albuquerque', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Juliana Serafim da Silva', curso: 'Computação', funcao: 'Design e Desenvolvimento' },
-    { nome: 'Luan de Oliveira Romancini Leite', curso: 'Computação', funcao: '[A PREENCHER: função]' },
+    { nome: 'Luan de Oliveira Romancini Leite', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Marcos Christopher de Sousa Martins', curso: 'Computação', funcao: 'Design e Desenvolvimento' },
     { nome: 'Maria Clara Gomes Alves', curso: 'Computação', funcao: 'Design' },
     { nome: 'Mariana Beatriz Campêlo Ferreira', curso: 'Computação', funcao: 'Desenvolvimento' },
