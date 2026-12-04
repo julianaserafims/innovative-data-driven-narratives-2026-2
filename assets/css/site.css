@@ -930,3 +930,6 @@ mark.grifo { background: rgba(255, 210, 63, .45); color: inherit; padding: 0 .1e
 .ajuda a { overflow-wrap: anywhere; }
 .caixa-interativa .lista-regras { padding-left: 1.5em; display: grid; gap: var(--space-space_3); }
 .caixa-interativa .lista-regras li::marker { font-family: var(--font-family-mono); font-weight: 600; }
+
+/* texto que recomeça logo depois de um gráfico no meio da reportagem (r2, r3) */
+.grafico + .corpo { margin-top: var(--space-space_6); }
