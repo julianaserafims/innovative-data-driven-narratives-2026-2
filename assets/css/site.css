@@ -542,8 +542,8 @@ a:hover { color: var(--color-destaque_interativo_hover); }
   .passos-rep { grid-column: 1; grid-row: 1; gap: 60vh; padding-block: 20vh 40vh; }
 }
 /* R3 · gráfico da verba: cartões mais próximos entre si */
-#scrolly-verba .passos-rep { gap: 20vh; padding-block: 8vh 15vh; }
-@media (min-width: 1024px) { #scrolly-verba .passos-rep { gap: 22vh; padding-block: 12vh 18vh; } }
+#scrolly-verba .passos-rep { gap: 8vh; padding-block: 4vh 8vh; }
+@media (min-width: 1024px) { #scrolly-verba .passos-rep { gap: 10vh; padding-block: 6vh 10vh; } }
 .esq .grupo { transition: opacity var(--motion-duration-duracao_lenta) var(--motion-easing-easing_padrao); }
 .esq text { font-family: var(--font-family-mono); }
 .esq .t-disp { font-family: var(--font-family-display); font-weight: 900; }
