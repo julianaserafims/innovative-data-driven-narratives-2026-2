@@ -36,8 +36,8 @@ const PROJETO = {
     { nome: 'Luan de Oliveira Romancini Leite', curso: 'Computação', funcao: '[A PREENCHER: função]' },
     { nome: 'Marcos Christopher de Sousa Martins', curso: 'Computação', funcao: 'Design e Desenvolvimento' },
     { nome: 'Maria Clara Gomes Alves', curso: 'Computação', funcao: 'Design' },
-    { nome: 'Mariana Beatriz Campêlo Ferreira', curso: 'Computação', funcao: '[A PREENCHER: função]' },
-    { nome: 'Mariana Melo dos Santos', curso: 'Computação', funcao: '[A PREENCHER: função]' },
+    { nome: 'Mariana Beatriz Campêlo Ferreira', curso: 'Computação', funcao: 'Desenvolvimento' },
+    { nome: 'Mariana Melo dos Santos', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Pericles Ferreira Sardinha', curso: 'Computação', funcao: 'Desenvolvimento' },
     { nome: 'Vinicius Alves Fialho', curso: 'Computação', funcao: 'Desenvolvimento' }
   ],
@@ -56,8 +56,8 @@ const PROJETO = {
     { sigla: 'CIn', nome: 'Centro de Informática', url: 'https://portal.cin.ufpe.br' }
   ],
   semestre: '2026.2',
-  publicado_em: '[A PREENCHER]',
-  atualizado_em: '10/11/2026',
+  publicado_em: '03/12/2026',
+  atualizado_em: '03/12/2026',
   site: 'https://julianaserafims.github.io/innovative-data-driven-narratives-2026-2/',
   repositorio: 'https://github.com/julianaserafims/innovative-data-driven-narratives-2026-2',
   licenca_conteudo: 'Textos e dados: CC BY 4.0. Os relatos do Guia do Ministério da Saúde seguem CC BY-NC-SA 4.0.',
