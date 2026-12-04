@@ -81,12 +81,12 @@ Graficos.matriz = function (el, linhas, o) {
   const linhasNomes = [...new Set(linhas.map(l => l[o.linha]))];
   const colunas = o.colunas;
   const celula = (ln, col) => linhas.find(l => l[o.linha] === ln && l[o.coluna] === col);
-  el.innerHTML = '<table class="gm"><thead><tr><th scope="col">' + esc(o.titulo_linha) + '</th>' +
-    colunas.map(c => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
-    linhasNomes.map(ln => '<tr><th scope="row">' + esc(ln) + '</th>' + colunas.map(c => {
+  el.innerHTML = '<table class="gm" role="table"><thead><tr role="row"><th scope="col" role="columnheader">' + esc(o.titulo_linha) + '</th>' +
+    colunas.map(c => '<th scope="col" role="columnheader">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    linhasNomes.map(ln => '<tr role="row"><th scope="row" role="rowheader">' + esc(ln) + '</th>' + colunas.map(c => {
       const x = celula(ln, c);
-      return x ? '<td class="gm-sim"><span class="gm-simbolo" aria-hidden="true">●</span> ' + esc(x[o.texto]) + '</td>'
-               : '<td class="gm-nao"><span class="gm-simbolo" aria-hidden="true">○</span><span class="sr">sem registro</span></td>';
+      return x ? '<td class="gm-sim" role="cell" data-label="' + esc(c) + '"><span class="gm-simbolo" aria-hidden="true">●</span> ' + esc(x[o.texto]) + '</td>'
+               : '<td class="gm-nao" role="cell" data-label="' + esc(c) + '"><span class="gm-simbolo" aria-hidden="true">○</span><span class="sr">sem registro</span></td>';
     }).join('') + '</tr>').join('') + '</tbody></table>';
 };
 
@@ -191,7 +191,10 @@ Graficos.destacarMarcas = function (el, ids) {
    7. TABELA ACESSÍVEL a partir das linhas do CSV
    colunas: [[campo, 'Título da coluna'], ...]
    --------------------------------------------------------------------- */
+/* data-label: no celular a tabela vira cartões e cada valor mostra o nome da coluna antes (site.css).
+   Os role explícitos mantêm a tabela para o leitor de tela quando o CSS troca o display. */
 Graficos.tabela = function (tabela, linhas, colunas) {
-  tabela.insertAdjacentHTML('beforeend', '<thead><tr>' + colunas.map(c => '<th scope="col">' + esc(c[1]) + '</th>').join('') + '</tr></thead><tbody>' +
-    linhas.map(l => '<tr>' + colunas.map(c => '<td>' + esc(l[c[0]] == null ? '' : l[c[0]]) + '</td>').join('') + '</tr>').join('') + '</tbody>');
+  tabela.setAttribute('role', 'table');
+  tabela.insertAdjacentHTML('beforeend', '<thead><tr role="row">' + colunas.map(c => '<th scope="col" role="columnheader">' + esc(c[1]) + '</th>').join('') + '</tr></thead><tbody>' +
+    linhas.map(l => '<tr role="row">' + colunas.map(c => '<td role="cell" data-label="' + esc(c[1]) + '">' + esc(l[c[0]] == null ? '' : l[c[0]]) + '</td>').join('') + '</tr>').join('') + '</tbody>');
 };

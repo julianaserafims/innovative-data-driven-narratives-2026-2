@@ -38,6 +38,7 @@ CABECALHOS = {
     'r5-projetos-de-lei.csv': ['casa', 'projetos_de_lei', 'periodo', 'fonte', 'status'],
     'r5-regulacao.csv': ['id', 'data_inicio', 'data_fim', 'precisao', 'data_texto', 'evento', 'tipo', 'fonte', 'url', 'status', 'destaque', 'rotulo_curto', 'rotulo_lado'],
     'r6-custo-x-arrecadacao.csv': ['indicador', 'valor_rs_bi', 'periodo', 'fonte', 'status'],
+    'r6-febraban-cortes.csv': ['categoria', 'brasil_pct', 'nordeste_pct', 'periodo_campo', 'amostra', 'fonte', 'status'],
     'r6-economia-das-familias.csv': ['indicador', 'valor', 'unidade', 'periodo', 'fonte', 'status'],
     'r6-perfil-apostador.csv': ['pesquisa', 'instituto', 'periodo_campo', 'amostra', 'margem_erro_pp', 'recorte', 'categoria', 'valor_pct', 'fonte', 'status'],
     'r6-saude.csv': ['indicador', 'valor', 'unidade', 'periodo', 'fonte', 'status'],

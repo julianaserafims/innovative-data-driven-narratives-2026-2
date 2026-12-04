@@ -789,6 +789,12 @@ function intertituloAnterior(el) {
 }
 function tornarRolaveisFocaveis() {
   $$('.estadio-rolagem, .c-rolagem, .graf-rolagem, .tab-rolagem, .tl-rolagem, .moldura-pos, #g-matriz').forEach(el => {
+    /* no celular, a linha do tempo da r1 ficava cortada sem nenhum sinal de que dava para arrastar.
+       Conferido a cada chamada: os gráficos são desenhados depois que a área já existe. */
+    if (!el.dataset.dica && el.scrollWidth > el.clientWidth + 4) {
+      el.dataset.dica = '1';
+      el.insertAdjacentHTML('afterend', '<p class="dica-rolagem legenda" aria-hidden="true">Arraste para o lado para ver tudo →</p>');
+    }
     if (el.dataset.rolavel) return;
     el.dataset.rolavel = '1';
     el.tabIndex = 0;
@@ -917,3 +923,11 @@ function montarCasca() {
   main.insertAdjacentHTML('afterend', rod);
 }
 montarCasca();
+
+/* Link interno para uma caixa que abre e fecha (<details>, como "novas regras" na r5): abre a caixa ao chegar nela. */
+function abrirCaixaDoLink() {
+  const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (alvo && alvo.tagName === 'DETAILS') alvo.open = true;
+}
+addEventListener('hashchange', abrirCaixaDoLink);
+abrirCaixaDoLink();
