@@ -60,9 +60,29 @@ async function graficoDeCSV(nome, elGrafico, desenhar, tabela, colunas) {
 /* ---------- Scrollytelling: o passo ativo é o último cartão cujo topo
    passou da linha de leitura (55% da tela no computador, 65% no celular) ---------- */
 const Scrolly = {
-  iniciar(caixa, aoMudar) {
+  /* opcoes.passoEmpilhado: estado do gráfico quando o scrollytelling vira sequência (padrão: o último
+     passo; 0 deixa o gráfico como foi desenhado, sem destaque) */
+  iniciar(caixa, aoMudar, opcoes) {
+    opcoes = opcoes || {};
     const passos = $$('.passo-rep', caixa);
     let atual = null, quadro = 0, linha = 0, largura = 0;
+    /* No celular, um painel fixo mais alto que 70% da tela nunca aparece inteiro e os cartões dos
+       passos o cobrem (r2 e r4). Nesse caso o scrollytelling vira sequência: o gráfico fica parado
+       no fluxo, já no estado final, e os passos vêm abaixo como texto corrido. */
+    const fixo = $('.esquema-fixo', caixa);
+    const empilhar = () => matchMedia('(max-width: 1023px)').matches && fixo && fixo.offsetHeight > innerHeight * 0.7;
+    let empilhado = false;
+    function modo() {
+      caixa.classList.remove('scrolly-empilhado');
+      empilhado = empilhar();
+      caixa.classList.toggle('scrolly-empilhado', empilhado);
+      if (!empilhado) return false;
+      passos.forEach(p => p.classList.remove('ativo'));
+      const n = opcoes.passoEmpilhado == null ? +passos[passos.length - 1].dataset.passo : opcoes.passoEmpilhado;
+      if (n) aoMudar(n);
+      atual = null;
+      return true;
+    }
     /* A linha de leitura só é recalculada quando a LARGURA muda. No celular, a barra de endereço
        que some e volta ao rolar altera innerHeight o tempo todo e fazia o passo ativo piscar. */
     function calcularLinha() {
@@ -70,9 +90,10 @@ const Scrolly = {
       linha = innerHeight * (matchMedia('(min-width: 1024px)').matches ? 0.55 : 0.65);
     }
     calcularLinha();
-    addEventListener('resize', () => { if (innerWidth !== largura) { calcularLinha(); if (!quadro) quadro = requestAnimationFrame(medir); } });
+    addEventListener('resize', () => { if (innerWidth !== largura) { calcularLinha(); if (!modo() && !quadro) quadro = requestAnimationFrame(medir); } });
     function medir() {
       quadro = 0;
+      if (empilhado) return;
       let n = +passos[0].dataset.passo;
       passos.forEach(p => { if (p.getBoundingClientRect().top < linha) n = +p.dataset.passo; });
       if (n !== atual) {
@@ -81,8 +102,8 @@ const Scrolly = {
         aoMudar(n);
       }
     }
-    addEventListener('scroll', () => { if (!quadro) quadro = requestAnimationFrame(medir); }, { passive: true });
-    medir();
+    addEventListener('scroll', () => { if (!empilhado && !quadro) quadro = requestAnimationFrame(medir); }, { passive: true });
+    if (!modo()) medir();
   }
 };
 
