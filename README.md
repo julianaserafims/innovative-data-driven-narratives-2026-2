@@ -14,7 +14,7 @@ Trabalho da disciplina **Narrativas Inovadoras com Dados na Comunicação Digita
 ```
 index.html              Página inicial (a bola que perde o quique + o estádio)
 reportagens/r1.html…    As seis reportagens
-metodologia.html        Metodologia, fontes, pendências e lista de dados
+metodologia.html        Metodologia, fontes e lista de dados
 quem-somos.html         Equipe, disciplina e orientação
 data/*.csv              TODOS os dados dos gráficos (abra no Excel ou no Google Planilhas)
 assets/js/mapa-narrativo.js   Textos que aparecem em várias páginas: títulos, créditos, aviso
@@ -87,6 +87,6 @@ Antes de publicar, rode `python ferramentas/conferir-dados.py` (ou `python3`). O
 
 ## Antes de publicar
 
-Veja a lista de pendências em `metodologia.html` (seção “Pendências de checagem”) e procure no site tudo o que aparece em vermelho entre colchetes: `[A PREENCHER]`, `[A CONFIRMAR]`, `[CONFERIR]`, `[SEM FONTE]`, `[A APURAR]`.
+Procure no site tudo o que aparece em vermelho entre colchetes: `[A PREENCHER]`, `[A CONFIRMAR]`, `[CONFERIR]`, `[SEM FONTE]`, `[A APURAR]`.
 
 Para o Prêmio Cláudio Weber Abramo de Jornalismo de Dados: confirme no regulamento da edição o período de publicação aceito e o limite de inscrições por categoria.
